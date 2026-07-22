@@ -4,6 +4,7 @@ import Image from "next/image"
 import { ArrowRight, MapPin, Sparkles } from "lucide-react"
 import { motion, useReducedMotion, type Variants } from "motion/react"
 import { useLang } from "@/lib/lang-context"
+import { scrollToSection } from "@/lib/scroll-to-section"
 
 export function Hero() {
   const { data } = useLang()
@@ -82,6 +83,7 @@ export function Hero() {
           <motion.div variants={item} className="flex flex-wrap items-center gap-3">
             <a
               href="#proyectos"
+              onClick={(e) => scrollToSection(e, "#proyectos")}
               className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 h-12 text-sm font-medium shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all duration-300"
             >
               {ui.hero.viewProjects}
@@ -89,6 +91,7 @@ export function Hero() {
             </a>
             <a
               href="#contacto"
+              onClick={(e) => scrollToSection(e, "#contacto")}
               className="inline-flex items-center justify-center border border-brand/20 text-brand rounded-full px-6 h-12 text-sm font-medium hover:bg-brand hover:text-brand-foreground hover:-translate-y-0.5 transition-all duration-300"
             >
               {ui.hero.letsTalk}

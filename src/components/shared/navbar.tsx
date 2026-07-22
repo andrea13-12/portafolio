@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { motion } from "motion/react"
 import { useLang } from "@/lib/lang-context"
+import { scrollToSection } from "@/lib/scroll-to-section"
 import { LanguageToggle } from "@/components/shared/language-toggle"
 
 export function Navbar() {
@@ -25,6 +26,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           <a
             href="#hero"
+            onClick={(e) => scrollToSection(e, "#hero")}
             className="font-serif text-xl text-brand hover:scale-105 transition-transform inline-flex items-center gap-1.5"
           >
             <span className="inline-block h-2 w-2 rounded-full bg-primary" />
@@ -38,6 +40,7 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={(e) => scrollToSection(e, link.href)}
                 onMouseEnter={() => setHovered(link.href)}
                 className="relative px-2 py-1 text-muted-foreground hover:text-brand transition-colors"
               >
@@ -56,6 +59,7 @@ export function Navbar() {
             <LanguageToggle />
             <a
               href="#contacto"
+              onClick={(e) => scrollToSection(e, "#contacto")}
               className="md:hidden inline-flex items-center rounded-full bg-primary text-primary-foreground px-4 py-1.5 text-sm font-medium hover:opacity-90 transition-opacity"
             >
               {data.ui.nav.contact}

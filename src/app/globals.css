@@ -59,6 +59,12 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Sections receive focus programmatically after an in-page jump so keyboard users
+   keep their place. They were never tabbed to, so no focus ring should appear. */
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--accent-foreground);
