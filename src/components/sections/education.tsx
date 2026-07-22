@@ -63,6 +63,11 @@ export function Education() {
                       <span className="inline-block h-1 w-1 rounded-full bg-primary" />
                       {cert.period}
                     </p>
+                    {cert.description ? (
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                        {cert.description}
+                      </p>
+                    ) : null}
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {cert.topics.map((topic) => (
                         <li

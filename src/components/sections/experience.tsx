@@ -20,7 +20,8 @@ export function Experience() {
         </Animated>
         <ol className="mt-16 flex flex-col gap-6">
           {data.experience.map((item, i) => {
-            const period = `${item.start} — ${item.end ?? data.ui.experience.present}`
+            const end = item.end ?? data.ui.experience.present
+            const period = item.start === end ? item.start : `${item.start} — ${end}`
             return (
               <Animated key={`${item.company}-${item.start}`} delay={i * 0.08}>
                 <li className="group relative rounded-2xl border border-border bg-card p-6 md:p-8 hover:-translate-y-1 hover:shadow-xl hover:border-primary/40 transition-all duration-300">

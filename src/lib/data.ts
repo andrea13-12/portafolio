@@ -48,6 +48,7 @@ export type Certification = {
   name: string
   institution: string
   period: string
+  description?: string
   topics: string[]
 }
 
@@ -56,13 +57,32 @@ export type Hobby = {
   alt: string
 }
 
+export type Involvement = {
+  organization: string
+  role: string
+  period: string
+  summary: string
+  stack: string[]
+  link?: string
+  highlights: string[]
+}
+
 export type UIStrings = {
-  nav: { about: string; experience: string; projects: string; skills: string; hobbies: string; contact: string }
+  nav: {
+    about: string
+    experience: string
+    projects: string
+    community: string
+    skills: string
+    hobbies: string
+    contact: string
+  }
   hero: { viewProjects: string; letsTalk: string; github: string; githubLabel: string }
   about: { eyebrow: string; title: string; pillTitle: string; pillSub: string }
   experience: { eyebrow: string; title: string; present: string }
   projects: { eyebrow: string; title: string; description: string; repo: string; demo: string }
-  skills: { eyebrow: string; title: string }
+  community: { eyebrow: string; title: string; description: string; visit: string }
+  skills: { eyebrow: string; title: string; competencies: string }
   education: {
     eyebrow: string
     title: string
@@ -87,7 +107,9 @@ export type LocalizedData = {
   about: string[]
   experience: Experience[]
   projects: Project[]
+  involvement: Involvement[]
   skills: SkillGroup[]
+  competencies: string[]
   education: Education[]
   certifications: Certification[]
   languages: Language[]
@@ -135,29 +157,67 @@ export const localizedData: Record<Locale, LocalizedData> = {
         company: "A Regenerar",
         role: "Prácticas de Transformación Digital y Producto",
         start: "Enero 2026",
-        end: null,
+        end: "Mayo 2026",
         location: "Lima, Perú",
         bullets: [
-          "Lideré la digitalización de procesos clínicos diseñando e implementando un sistema de historia clínica electrónica web que centraliza la gestión de pacientes, médicos, admisiones, atenciones médicas y pagos en una única plataforma, eliminando flujos manuales en papel.",
-          "Desarrollé el sistema con Java 17, Spring Boot 3.x y MySQL, implementando arquitectura MVC en capas (Controller, Service, Repository, Entity, DTO) con Spring Data JPA para persistencia y Spring Security para autenticación y control de acceso basado en roles.",
-          "Integré validación de identidad mediante APIs externas (validación de DNI y teléfono), fortaleciendo la seguridad y confiabilidad del sistema.",
-          "Gestioné el ciclo de vida del producto digital: levantamiento de requerimientos con stakeholders clínicos, redacción de historias de usuario, priorización de backlog y definición de roadmap del producto.",
+          "Lideré la digitalización de procesos clínicos con un sistema de historia clínica electrónica que centraliza pacientes, médicos, admisiones, atenciones y pagos en una sola plataforma, eliminando los flujos en papel.",
+          "Desarrollé el sistema con Java 17, Spring Boot 3.x y MySQL: arquitectura MVC en capas con Spring Data JPA para persistencia y control de acceso por roles con Spring Security.",
+          "Gestioné el ciclo de vida del producto digital: requerimientos con stakeholders clínicos, historias de usuario, priorización de backlog y roadmap.",
+        ],
+      },
+      {
+        company: "APMRO",
+        role: "Proyecto Independiente / Business Development",
+        start: "Mayo 2026",
+        end: "Mayo 2026",
+        location: "Lima, Perú",
+        bullets: [
+          "Lideré una misión comercial internacional al mercado asiático en representación de la asociación, evaluando fabricantes de dispositivos médicos del sector regenerativo y ortopédico, y cerrando un acuerdo de distribución y partnership comercial para el ingreso al mercado latinoamericano.",
+          "Gestioné end-to-end la planificación y ejecución del itinerario: vuelos, traslados, agenda de visitas técnicas y coordinación previa con stakeholders de múltiples plantas de producción.",
+          "Desarrollé el material de presentación para un congreso médico especializado, articulando la propuesta de valor clínica y comercial del producto ante una audiencia técnica.",
         ],
       },
     ],
     projects: [
       {
-        name: "Pollería Integral",
+        name: "She Leads Data",
         summary:
-          "SPA con React.js para una pollería peruana, con arquitectura de componentes reutilizables y diseño responsive.",
-        role: "Lead Frontend Developer",
-        year: "Octubre 2025",
-        stack: ["React", "JavaScript", "CSS", "Netlify"],
-        demo: "https://integralpolleria.netlify.app",
+          "Sitio de She Leads Data, comunidad que impulsa a mujeres en Data & IA en LATAM, con agenda de eventos sincronizada e inscripciones automatizadas.",
+        role: "UX & Frontend Developer",
+        year: "2026",
+        stack: ["React 19", "Vite", "TypeScript", "Luma", "Google Sheets"],
+        demo: "https://she-leads-data.vercel.app",
         highlights: [
-          "Arquitectura de componentes reutilizables: Header, Hero, Gallery, Contact Form, Locations y Footer",
-          "Comunicación padre-hijo mediante props y diseño responsive (desktop +1200px, tablet 768-1199px, móvil 320-767px)",
-          "Deploy en Netlify con CI desde GitHub. Proyecto académico de Programación Web II (ISIL)",
+          "Integré el calendario de Luma: cada curso o evento que la organización publica se refleja en la web automáticamente, sin actualizaciones manuales",
+          "Conecté el formulario de inscripción con Google Sheets para que las embajadoras de cada área vean a las interesadas y puedan contactarlas directamente",
+          "SPA multi-ruta en React 19 + Vite con design system propio, tipografía self-hosted y metadata SEO por ruta (canonical, Open Graph y Twitter Cards)",
+        ],
+      },
+      {
+        name: "NeoSport Rewards",
+        summary:
+          "Product case study de una app de gamificación fitness para el mercado peruano, desarrollado en el programa de Product Management de Colectivo23.",
+        role: "Product Case Study",
+        year: "Mayo 2026",
+        stack: ["Product Discovery", "Estrategia de Producto", "KPIs/OKRs", "Go-to-Market"],
+        highlights: [
+          "Identifiqué que el problema central del mercado fitness peruano no es la falta de interés (81% quiere hacer deporte) sino la generación del hábito, definiendo el insight que guió toda la estrategia de producto",
+          "Diseñé la propuesta de valor: app de gamificación fitness con sistema de recompensas, rankings sociales y motor predictivo con IA para personalizar retos en base a data del usuario",
+          "Definí KPIs de éxito a 1 año (30% Day-30 Retention, 35% DAU, 18% conversión premium, 60% participación en retos) y estructuré una ronda pre-seed de USD 120K a una valorización de USD 1M",
+        ],
+      },
+      {
+        name: "A Regenerar — Sitio Institucional",
+        summary:
+          "Rediseño y modernización del sitio web de A Regenerar, clínica pionera en medicina regenerativa en el Perú, que arrastraba una web desactualizada.",
+        role: "Frontend Developer",
+        year: "2026",
+        stack: ["Next.js", "React", "Motion", "SEO"],
+        demo: "https://www.aregenerar.net",
+        highlights: [
+          "Renové la web institucional desactualizada de la clínica con Next.js y animaciones con Motion, actualizando su imagen digital",
+          "Estructuré el contenido clínico en tratamientos (células madre, exosomas, PRP, ondas de choque, cirugía de columna y ozonoterapia), testimonios de pacientes y blog",
+          "Optimicé metadata y SEO para búsquedas locales de medicina regenerativa en Lima, con captación de citas vía WhatsApp",
         ],
       },
       {
@@ -174,34 +234,52 @@ export const localizedData: Record<Locale, LocalizedData> = {
           "Búsqueda en tiempo real, estadísticas (fuerza, inteligencia, velocidad, poder), favoritos persistentes y navegación multi-pantalla",
         ],
       },
+    ],
+    involvement: [
       {
-        name: "Tekup",
+        organization: "She Leads Data (Women AI Revolution)",
+        role: "Voluntariado en Growth & Content Strategy · Embajadora",
+        period: "Abril 2026 — Presente",
         summary:
-          "Sitio web multi-página de gastronomía peruana con Bootstrap 5.3, carousel interactivo y sistema de sedes.",
-        role: "Frontend Developer",
-        year: "Agosto 2025",
-        stack: ["HTML5", "CSS3", "Bootstrap 5", "Netlify"],
-        repo: "https://github.com/andrea13-12/tekup.github.io",
-        demo: "https://tekup-restaurant.netlify.app",
+          "Plataforma de Women AI Revolution enfocada en mentoría, comunidad y formación en Data & Analytics e IA para mujeres en LATAM.",
+        stack: [
+          "Growth Marketing",
+          "Estrategia de Contenido",
+          "Community Management",
+          "Copywriting",
+        ],
+        link: "https://she-leads-data.vercel.app",
         highlights: [
-          "Sitio multi-página con Bootstrap 5.3.3",
-          "Carousel interactivo, acordeón de menú con platos emblemáticos y videos embebidos de YouTube",
-          "Formulario de contacto y sistema de sedes. Deploy en Netlify",
+          "Diseñé y desarrollé la landing page de She Leads Data, plataforma enfocada en mentoría, comunidad y formación en Data & Analytics e IA para mujeres en LATAM",
+          "Definí la estrategia de contenido multicanal (Instagram, TikTok, WhatsApp y LinkedIn), creando pilares de contenido, calendario editorial y un plan para reactivar y hacer crecer la comunidad",
+          "Lideré y ejecuté estrategias de lanzamiento para programas de formación, con campañas orgánicas en WhatsApp, LinkedIn e Instagram, aplicando growth marketing y copywriting para impulsar alcance, conversión e inscripciones",
         ],
       },
     ],
     skills: [
       {
         category: "Lenguajes",
-        items: ["Java 17", "JavaScript", "TypeScript", "Swift", "Ruby", "SQL", "HTML", "CSS"],
+        items: [
+          "Java 17",
+          "JavaScript (ES6)",
+          "TypeScript",
+          "Swift",
+          "Ruby",
+          "SQL",
+          "HTML5",
+          "CSS3",
+          "SCSS",
+        ],
       },
       {
         category: "Frameworks & Librerías",
         items: [
-          "Spring Boot",
+          "Spring Boot 3.x",
+          "Spring Security",
           "Spring Data JPA",
           "React.js",
           "Node.js",
+          "Express",
           "Angular",
           "Ruby on Rails",
           "SwiftUI",
@@ -211,11 +289,36 @@ export const localizedData: Record<Locale, LocalizedData> = {
       },
       {
         category: "Bases de Datos & Arquitectura",
-        items: ["MySQL", "Core Data (iOS)", "JPA", "Arquitectura MVC", "APIs"],
+        items: [
+          "MySQL",
+          "PostgreSQL",
+          "MongoDB",
+          "Core Data (iOS)",
+          "JPA/ORM",
+          "JDBC",
+          "Arquitectura MVC",
+          "MVVM",
+          "APIs REST",
+          "DAO/DTO/Singleton",
+        ],
       },
       {
         category: "Herramientas",
-        items: ["Git", "GitHub", "Netlify", "Xcode", "Apache Tomcat", "Maven"],
+        items: [
+          "Git",
+          "GitHub",
+          "Power BI",
+          "Netlify",
+          "Vercel",
+          "Xcode",
+          "VS Code",
+          "IntelliJ IDEA",
+          "Apache Tomcat",
+          "Maven",
+          "Vite",
+          "ESLint",
+          "JUnit",
+        ],
       },
       {
         category: "Producto & Gestión",
@@ -227,10 +330,37 @@ export const localizedData: Record<Locale, LocalizedData> = {
           "Análisis de Requerimientos",
           "Gestión de Procesos (BPM)",
           "Stakeholder Management",
+          "Scrum/Agile",
           "Trello",
+          "Jira",
           "Figma",
         ],
       },
+    ],
+    competencies: [
+      "Transformación Digital",
+      "Product Management",
+      "Product Discovery",
+      "Roadmapping",
+      "Digitalización de Procesos",
+      "Gestión de Producto Digital",
+      "Historias de Usuario",
+      "Backlog Management",
+      "Stakeholder Management",
+      "Análisis de Requerimientos",
+      "Community Management",
+      "Estrategia de Contenido",
+      "Go-to-Market",
+      "Gestión de Procesos (BPM)",
+      "Inteligencia de Negocios",
+      "Innovación Tecnológica",
+      "Liderazgo de Equipos",
+      "Pensamiento Analítico",
+      "Resolución de Problemas",
+      "Adaptabilidad",
+      "Orientación a Resultados",
+      "Trabajo Colaborativo",
+      "Aprendizaje Continuo",
     ],
     education: [
       {
@@ -266,7 +396,9 @@ export const localizedData: Record<Locale, LocalizedData> = {
       {
         name: "Product Management",
         institution: "Colectivo23",
-        period: "En curso · Mayo 2026",
+        period: "Febrero 2026 — Mayo 2026",
+        description:
+          "Programa intensivo con enfoque práctico en el ciclo de vida del producto, toma de decisiones basada en datos y comunicación estratégica.",
         topics: [
           "Product Discovery",
           "Estrategia de Producto",
@@ -274,12 +406,14 @@ export const localizedData: Record<Locale, LocalizedData> = {
           "Métricas de Producto (KPIs/OKRs)",
           "Go-to-Market",
           "Stakeholder Management",
+          "Influencia y Negociación",
+          "Human Centered Design",
         ],
       },
     ],
     languages: [
       { name: "Español", level: "Nativo" },
-      { name: "Inglés", level: "Profesional" },
+      { name: "Inglés", level: "Avanzado" },
       { name: "Francés", level: "Básico" },
     ],
     hobbies: sharedHobbies,
@@ -288,6 +422,7 @@ export const localizedData: Record<Locale, LocalizedData> = {
         about: "Sobre mí",
         experience: "Experiencia",
         projects: "Proyectos",
+        community: "Comunidad",
         skills: "Skills",
         hobbies: "Hobbies",
         contact: "Contacto",
@@ -317,18 +452,26 @@ export const localizedData: Record<Locale, LocalizedData> = {
         repo: "Repositorio",
         demo: "Demo",
       },
+      community: {
+        eyebrow: "04 — Comunidad",
+        title: "Comunidad & impacto",
+        description:
+          "Tecnología puesta al servicio de causas que abren camino a otras mujeres en datos e IA.",
+        visit: "Visitar sitio",
+      },
       skills: {
-        eyebrow: "04 — Skills",
+        eyebrow: "05 — Skills",
         title: "Stack & herramientas",
+        competencies: "Competencias clave",
       },
       education: {
-        eyebrow: "05 — Formación",
+        eyebrow: "06 — Formación",
         title: "Educación & certificaciones",
         education: "Educación",
         certifications: "Certificaciones",
       },
       hobbies: {
-        eyebrow: "06 — Hobbies",
+        eyebrow: "07 — Hobbies",
         title: "Vida fuera del código",
         description:
           "Momentos, viajes y rituales que me mantienen curiosa y con energía para seguir construyendo.",
@@ -336,7 +479,7 @@ export const localizedData: Record<Locale, LocalizedData> = {
         next: "Siguiente",
       },
       contact: {
-        eyebrow: "07 — Contacto",
+        eyebrow: "08 — Contacto",
         title: "¿Trabajamos juntos?",
         description:
           "Estoy disponible para colaboraciones, prácticas y proyectos de transformación digital o producto.",
@@ -365,29 +508,67 @@ export const localizedData: Record<Locale, LocalizedData> = {
         company: "A Regenerar",
         role: "Digital Transformation & Product Internship",
         start: "January 2026",
-        end: null,
+        end: "May 2026",
         location: "Lima, Peru",
         bullets: [
-          "Led the digitization of clinical processes by designing and implementing a web-based electronic medical records system that centralizes the management of patients, doctors, admissions, encounters, and payments in a single platform, eliminating manual paper-based flows.",
-          "Built the system with Java 17, Spring Boot 3.x, and MySQL using a layered MVC architecture (Controller, Service, Repository, Entity, DTO) with Spring Data JPA for persistence and Spring Security for role-based authentication and access control.",
-          "Integrated identity validation through external APIs (DNI and phone validation), strengthening overall system security and reliability.",
-          "Owned the digital product lifecycle: requirements gathering with clinical stakeholders, user-story writing, backlog prioritization, and product roadmap definition.",
+          "Led the digitization of clinical processes with an electronic medical records system that centralizes patients, doctors, admissions, encounters, and payments in a single platform, eliminating paper-based flows.",
+          "Built the system with Java 17, Spring Boot 3.x, and MySQL: layered MVC architecture with Spring Data JPA for persistence and role-based access control via Spring Security.",
+          "Owned the digital product lifecycle: requirements with clinical stakeholders, user stories, backlog prioritization, and roadmap.",
+        ],
+      },
+      {
+        company: "APMRO",
+        role: "Independent Project / Business Development",
+        start: "May 2026",
+        end: "May 2026",
+        location: "Lima, Peru",
+        bullets: [
+          "Led an international commercial mission to the Asian market on behalf of the association, evaluating medical-device manufacturers in the regenerative and orthopedic space and closing a distribution and commercial partnership agreement for entry into the Latin American market.",
+          "Managed itinerary planning and execution end to end: flights, transfers, technical visit schedule, and advance coordination with stakeholders across multiple production plants.",
+          "Produced the presentation material for a specialized medical congress, articulating the product's clinical and commercial value proposition to a technical audience.",
         ],
       },
     ],
     projects: [
       {
-        name: "Pollería Integral",
+        name: "She Leads Data",
         summary:
-          "React.js SPA for a Peruvian rotisserie with reusable component architecture and responsive design.",
-        role: "Lead Frontend Developer",
-        year: "October 2025",
-        stack: ["React", "JavaScript", "CSS", "Netlify"],
-        demo: "https://integralpolleria.netlify.app",
+          "Site for She Leads Data, a community advancing women in Data & AI across LATAM, with a synced event calendar and automated sign-ups.",
+        role: "UX & Frontend Developer",
+        year: "2026",
+        stack: ["React 19", "Vite", "TypeScript", "Luma", "Google Sheets"],
+        demo: "https://she-leads-data.vercel.app",
         highlights: [
-          "Reusable component architecture: Header, Hero, Gallery, Contact Form, Locations, Footer",
-          "Parent-child communication via props and responsive design (desktop +1200px, tablet 768-1199px, mobile 320-767px)",
-          "Deployed on Netlify with CI from GitHub. Academic project for Web Programming II (ISIL)",
+          "Integrated the Luma calendar: every course or event the organization publishes shows up on the site automatically, with no manual updates",
+          "Connected the sign-up form to Google Sheets so the ambassadors for each area can see interested applicants and reach out to them directly",
+          "Multi-route SPA in React 19 + Vite with a custom design system, self-hosted typography, and per-route SEO metadata (canonical, Open Graph, and Twitter Cards)",
+        ],
+      },
+      {
+        name: "NeoSport Rewards",
+        summary:
+          "Product case study for a fitness gamification app in the Peruvian market, developed during the Colectivo23 Product Management program.",
+        role: "Product Case Study",
+        year: "May 2026",
+        stack: ["Product Discovery", "Product Strategy", "KPIs/OKRs", "Go-to-Market"],
+        highlights: [
+          "Identified that the core problem in the Peruvian fitness market is not lack of interest (81% want to exercise) but habit formation, defining the insight that drove the entire product strategy",
+          "Designed the value proposition: a fitness gamification app with a rewards system, social rankings, and an AI predictive engine to personalize challenges based on user data",
+          "Defined 1-year success KPIs (30% Day-30 retention, 35% DAU, 18% premium conversion, 60% challenge participation) and structured a USD 120K pre-seed round at a USD 1M valuation",
+        ],
+      },
+      {
+        name: "A Regenerar — Corporate Site",
+        summary:
+          "Redesign and modernization of the website for A Regenerar, a pioneering regenerative-medicine clinic in Peru, which was running on an outdated site.",
+        role: "Frontend Developer",
+        year: "2026",
+        stack: ["Next.js", "React", "Motion", "SEO"],
+        demo: "https://www.aregenerar.net",
+        highlights: [
+          "Revamped the clinic's outdated institutional site with Next.js and Motion animations, refreshing its digital presence",
+          "Structured the clinical content into treatments (stem cells, exosomes, PRP, shockwave therapy, spine surgery, and ozone therapy), patient testimonials, and a blog",
+          "Optimized metadata and SEO for local regenerative-medicine searches in Lima, with appointment capture via WhatsApp",
         ],
       },
       {
@@ -404,34 +585,47 @@ export const localizedData: Record<Locale, LocalizedData> = {
           "Real-time search, stats (strength, intelligence, speed, power), persistent favorites, and multi-screen navigation",
         ],
       },
+    ],
+    involvement: [
       {
-        name: "Tekup",
+        organization: "She Leads Data (Women AI Revolution)",
+        role: "Growth & Content Strategy Volunteer · Ambassador",
+        period: "April 2026 — Present",
         summary:
-          "Multi-page Peruvian gastronomy website with Bootstrap 5.3, interactive carousel, and locations system.",
-        role: "Frontend Developer",
-        year: "August 2025",
-        stack: ["HTML5", "CSS3", "Bootstrap 5", "Netlify"],
-        repo: "https://github.com/andrea13-12/tekup.github.io",
-        demo: "https://tekup-restaurant.netlify.app",
+          "Women AI Revolution platform focused on mentorship, community, and training in Data & Analytics and AI for women across LATAM.",
+        stack: ["Growth Marketing", "Content Strategy", "Community Management", "Copywriting"],
+        link: "https://she-leads-data.vercel.app",
         highlights: [
-          "Multi-page site with Bootstrap 5.3.3",
-          "Interactive carousel, menu accordion with signature dishes, and embedded YouTube videos",
-          "Contact form and locations system. Deployed on Netlify",
+          "Designed and built the She Leads Data landing page, a platform focused on mentorship, community, and training in Data & Analytics and AI for women across LATAM",
+          "Defined the multichannel content strategy (Instagram, TikTok, WhatsApp, and LinkedIn), creating content pillars, an editorial calendar, and a plan to reactivate and grow the community",
+          "Led and executed launch strategies for training programs, with organic campaigns on WhatsApp, LinkedIn, and Instagram, applying growth marketing and copywriting to drive reach, conversion, and sign-ups",
         ],
       },
     ],
     skills: [
       {
         category: "Languages",
-        items: ["Java 17", "JavaScript", "TypeScript", "Swift", "Ruby", "SQL", "HTML", "CSS"],
+        items: [
+          "Java 17",
+          "JavaScript (ES6)",
+          "TypeScript",
+          "Swift",
+          "Ruby",
+          "SQL",
+          "HTML5",
+          "CSS3",
+          "SCSS",
+        ],
       },
       {
         category: "Frameworks & Libraries",
         items: [
-          "Spring Boot",
+          "Spring Boot 3.x",
+          "Spring Security",
           "Spring Data JPA",
           "React.js",
           "Node.js",
+          "Express",
           "Angular",
           "Ruby on Rails",
           "SwiftUI",
@@ -441,11 +635,36 @@ export const localizedData: Record<Locale, LocalizedData> = {
       },
       {
         category: "Databases & Architecture",
-        items: ["MySQL", "Core Data (iOS)", "JPA", "MVC Architecture", "APIs"],
+        items: [
+          "MySQL",
+          "PostgreSQL",
+          "MongoDB",
+          "Core Data (iOS)",
+          "JPA/ORM",
+          "JDBC",
+          "MVC Architecture",
+          "MVVM",
+          "REST APIs",
+          "DAO/DTO/Singleton",
+        ],
       },
       {
         category: "Tools",
-        items: ["Git", "GitHub", "Netlify", "Xcode", "Apache Tomcat", "Maven"],
+        items: [
+          "Git",
+          "GitHub",
+          "Power BI",
+          "Netlify",
+          "Vercel",
+          "Xcode",
+          "VS Code",
+          "IntelliJ IDEA",
+          "Apache Tomcat",
+          "Maven",
+          "Vite",
+          "ESLint",
+          "JUnit",
+        ],
       },
       {
         category: "Product & Management",
@@ -457,10 +676,37 @@ export const localizedData: Record<Locale, LocalizedData> = {
           "Requirements Analysis",
           "Process Management (BPM)",
           "Stakeholder Management",
+          "Scrum/Agile",
           "Trello",
+          "Jira",
           "Figma",
         ],
       },
+    ],
+    competencies: [
+      "Digital Transformation",
+      "Product Management",
+      "Product Discovery",
+      "Roadmapping",
+      "Process Digitization",
+      "Digital Product Management",
+      "User Stories",
+      "Backlog Management",
+      "Stakeholder Management",
+      "Requirements Analysis",
+      "Community Management",
+      "Content Strategy",
+      "Go-to-Market",
+      "Process Management (BPM)",
+      "Business Intelligence",
+      "Technological Innovation",
+      "Team Leadership",
+      "Analytical Thinking",
+      "Problem Solving",
+      "Adaptability",
+      "Results Orientation",
+      "Collaborative Teamwork",
+      "Continuous Learning",
     ],
     education: [
       {
@@ -496,7 +742,9 @@ export const localizedData: Record<Locale, LocalizedData> = {
       {
         name: "Product Management",
         institution: "Colectivo23",
-        period: "In progress · May 2026",
+        period: "February 2026 — May 2026",
+        description:
+          "Intensive, hands-on program covering the product lifecycle, data-driven decision-making, and strategic communication.",
         topics: [
           "Product Discovery",
           "Product Strategy",
@@ -504,12 +752,14 @@ export const localizedData: Record<Locale, LocalizedData> = {
           "Product Metrics (KPIs/OKRs)",
           "Go-to-Market",
           "Stakeholder Management",
+          "Influence & Negotiation",
+          "Human Centered Design",
         ],
       },
     ],
     languages: [
       { name: "Spanish", level: "Native" },
-      { name: "English", level: "Professional" },
+      { name: "English", level: "Advanced" },
       { name: "French", level: "Basic" },
     ],
     hobbies: sharedHobbies,
@@ -518,6 +768,7 @@ export const localizedData: Record<Locale, LocalizedData> = {
         about: "About",
         experience: "Experience",
         projects: "Projects",
+        community: "Community",
         skills: "Skills",
         hobbies: "Hobbies",
         contact: "Contact",
@@ -547,18 +798,26 @@ export const localizedData: Record<Locale, LocalizedData> = {
         repo: "Repository",
         demo: "Demo",
       },
+      community: {
+        eyebrow: "04 — Community",
+        title: "Community & impact",
+        description:
+          "Technology put to work for causes that open doors for other women in data and AI.",
+        visit: "Visit site",
+      },
       skills: {
-        eyebrow: "04 — Skills",
+        eyebrow: "05 — Skills",
         title: "Stack & tools",
+        competencies: "Core competencies",
       },
       education: {
-        eyebrow: "05 — Education",
+        eyebrow: "06 — Education",
         title: "Education & certifications",
         education: "Education",
         certifications: "Certifications",
       },
       hobbies: {
-        eyebrow: "06 — Hobbies",
+        eyebrow: "07 — Hobbies",
         title: "Life beyond the code",
         description:
           "Moments, trips, and rituals that keep me curious and energized to keep building.",
@@ -566,7 +825,7 @@ export const localizedData: Record<Locale, LocalizedData> = {
         next: "Next",
       },
       contact: {
-        eyebrow: "07 — Contact",
+        eyebrow: "08 — Contact",
         title: "Let's work together",
         description:
           "Available for collaborations, internships, and digital transformation or product projects.",

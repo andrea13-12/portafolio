@@ -24,6 +24,15 @@
 .DS_Store
 *.pem
 
+# personal documents — repo is public, keep these out
+CV-*.pdf
+pront.jpg
+
+# raw photo originals (converted versions live in public/hobbies/)
+public/*.HEIC
+public/*.heic
+public/IMG_*.JPG
+
 # debug
 npm-debug.log*
 yarn-debug.log*

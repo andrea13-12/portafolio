@@ -13,6 +13,7 @@ export function Navbar() {
     { label: data.ui.nav.about, href: "#sobre-mi" },
     { label: data.ui.nav.experience, href: "#experiencia" },
     { label: data.ui.nav.projects, href: "#proyectos" },
+    { label: data.ui.nav.community, href: "#comunidad" },
     { label: data.ui.nav.skills, href: "#skills" },
     { label: data.ui.nav.hobbies, href: "#hobbies" },
     { label: data.ui.nav.contact, href: "#contacto" },

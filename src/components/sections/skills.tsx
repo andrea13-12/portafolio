@@ -65,6 +65,23 @@ export function Skills() {
             )
           })}
         </div>
+        <Animated delay={0.12}>
+          <div className="mt-6 rounded-2xl border border-brand/15 bg-brand/[0.04] p-6 md:p-8">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-brand">
+              {data.ui.skills.competencies}
+            </h3>
+            <ul className="flex flex-wrap gap-2 mt-4">
+              {data.competencies.map((item) => (
+                <li
+                  key={item}
+                  className="inline-flex items-center rounded-full border border-brand/20 bg-background px-3 py-1.5 text-xs md:text-sm text-brand transition-colors hover:border-brand/50 hover:bg-brand hover:text-brand-foreground"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Animated>
       </div>
     </section>
   )
